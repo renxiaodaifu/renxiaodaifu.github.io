@@ -358,34 +358,6 @@
     $('gf-top').innerHTML = `<table class="gf-tbl"><thead><tr><th>标题</th><th>类型</th><th>日期</th><th class="num">字数</th></tr></thead><tbody>${body}</tbody></table>`;
   }
 
-  function renderProjectAvg(items) {
-    const groups = {};
-    items.forEach(item => {
-      if (!groups[item.group]) groups[item.group] = {words: 0, count: 0};
-      groups[item.group].words += item.words;
-      groups[item.group].count++;
-    });
-    const rows = Object.entries(groups)
-      .map(([name, value]) => [name, Math.round(value.words / value.count)])
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 8)
-      .reverse();
-
-    chart('gf-project-avg').setOption(baseOption({
-      tooltip: {trigger: 'axis', backgroundColor: '#1f2329', borderColor: '#2c3235', textStyle: {color: '#d8d9da'}},
-      grid: {left: 96, right: 28, top: 8, bottom: 20},
-      xAxis: Object.assign({}, AXIS, {type: 'value', splitNumber: 2, axisLabel: {color: '#8e8e8e', fontSize: 10, formatter: v => (v >= 1000 ? v / 1000 + 'k' : v)}}),
-      yAxis: Object.assign({}, AXIS, {type: 'category', data: rows.map(row => row[0]), axisLabel: {color: '#8e8e8e', fontSize: 11, formatter: v => (v.length > 6 ? v.slice(0, 6) + '…' : v)}}),
-      series: [{
-        type: 'bar',
-        barMaxWidth: 12,
-        itemStyle: {color: COLORS[0], borderRadius: [0, 3, 3, 0]},
-        label: {show: true, position: 'right', color: '#8e8e8e', fontSize: 10},
-        data: rows.map(row => row[1])
-      }]
-    }), true);
-  }
-
   function render() {
     const items = filtered();
     renderKpis(items);
@@ -398,7 +370,6 @@
     renderWeekday(items);
     renderYears(items);
     renderTop(items);
-    renderProjectAvg(items);
   }
 
   function closeMenus(except) {
